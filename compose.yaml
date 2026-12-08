@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      AGRO_PRODUCTION: "1"
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Configura ADMIN_PASSWORD en .env}
+      SEED_DEMO: ${SEED_DEMO:-0}
+    volumes:
+      - agro_data:/app/data
+    restart: unless-stopped
+volumes:
+  agro_data:
